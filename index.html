@@ -1,0 +1,190 @@
+<html>
+<head>
+    <title>Nk Ngorat</title>
+    <style>
+        body { 
+            background-color: #f3f3f3;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column; /* Menyusun kontena utama dan gambar bawah secara menegak */
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        /* Bekas utama untuk susun 3 bahagian (Kiri, Tengah, Kanan) */
+        .kontena-utama {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 900px;
+            position: relative;
+        }
+
+        /* Bahagian Kiri (Gambar Ummi) */
+        .bahagian-kiri {
+            transform: rotate(-10deg);
+        }
+        .bahagian-kiri img {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease; /* Kesan animasi lancar semasa tukar gambar */
+        }
+
+        /* Bahagian Tengah (Teks utama & Butang) */
+        .bahagian-tengah {
+            text-align: center;
+            flex: 1;
+            margin: 0 40px;
+        }
+        .kad-kuning {
+            background-color: #f7e61e;
+            color: white;
+            padding: 40px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Bahagian Kanan (Spongebob) */
+        .bahagian-kanan {
+            align-self: flex-end;
+            transform: rotate(5deg);
+            margin-bottom: 20px;
+        }
+        .bahagian-kanan img {
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Gaya khas untuk gambar itaio (disorokkan pada mulanya) */
+        #gambarItaio {
+            display: none; 
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Gaya Rupa Butang */
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            margin: 0 10px;
+            color: white;
+        }
+
+        /* Kod Animasi Gegar Butang NGAK */
+        @keyframes gegar {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .butang-bergegar {
+            animation: gegar 0.2s infinite; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kontena-utama">
+        
+        <!-- KIRI: Gambar Ummi -->
+        <div class="bahagian-kiri">
+            <img id="gambarUmmi" src="6255900349923267371.jpg" width="180">
+        </div>
+
+        <!-- TENGAH: Teks utama dan Butang -->
+        <div class="bahagian-tengah">
+            <h1>Hi UMMI!</h1>
+            
+            <div class="kad-kuning">
+                NAK NGORAT<br>BOLEH???
+            </div>
+            
+            <br>
+            
+            <!-- Butang BOLEH: Dibungkus dengan pautan terus ke page2.html -->
+            <a href="page2.html" style="text-decoration: none;">
+                <button type="button" style="background-color: #2ecc71;">BOLEH</button>
+            </a>
+            
+            <!-- Butang NGAK: Mencetuskan logik JavaScript klik -->
+            <button id="butangNgak" onclick="tukarButang()" style="background-color: #e74c3c;">NGAK</button>
+        </div>
+
+        <!-- KANAN: Gambar Spongebob -->
+        <div class="bahagian-kanan">
+            <img id="gambarSpongebob" src="spongebob.jpg" width="130">
+        </div>
+
+    </div>
+
+    <!-- Gambar itaio diletakkan di bawah kontena utama -->
+    <img id="gambarItaio" src="itaio.jpg" width="250">
+
+    <!-- JavaScript Logik Interaktif -->
+    <script>
+        var bilanganKlik = 0;
+
+        function tukarButang() {
+            bilanganKlik++; 
+            var btn = document.getElementById("butangNgak");
+            var imgSpongebob = document.getElementById("gambarSpongebob");
+            var imgUmmi = document.getElementById("gambarUmmi");
+            var imgItaio = document.getElementById("gambarItaio");
+
+            if (bilanganKlik === 1) {
+                btn.innerHTML = "EH? NGAK?";
+                btn.classList.add("butang-bergegar"); 
+                imgSpongebob.src = "spongebobnangis.jpg"; /* Spongebob mula menangis */
+            } 
+            else if (bilanganKlik === 2) {
+                btn.innerHTML = "TAK BOLEH!";
+                btn.style.animationDuration = "0.1s"; /* Gegar semakin laju */
+                imgUmmi.src = "umminangis.jpg"; /* Ummi pula menangis */
+            } 
+            else if (bilanganKlik === 3) {
+                btn.innerHTML = "SYSTEM ERROR!!!";
+                btn.style.animationDuration = "0.05s"; /* Gegar tahap maksima */
+                btn.style.backgroundColor = "#d35400"; 
+                imgItaio.style.display = "block"; /* Gambar itaio muncul */
+            } 
+            else if (bilanganKlik === 4) {
+                // Berhenti gegar dan paksa bertukar menjadi hijau pasrah
+                btn.classList.remove("butang-bergegar"); 
+                btn.innerHTML = "BOLEH BANGET 💚";
+                btn.style.backgroundColor = "#27ae60"; 
+                
+                // Kembalikan keadaan asal yang ceria & hilangkan itaio
+                imgUmmi.src = "6255900349923267371.jpg";
+                imgSpongebob.src = "spgongebob.jpg";
+                imgItaio.style.display = "none"; 
+                
+                // Tukar fungsi klik butang ni supaya klik seterusnya menghala ke page2.html
+                btn.onclick = function() {
+                    window.location.href = "page2.html";
+                };
+            }
+        }
+    </script>
+
+</body>
+</html>

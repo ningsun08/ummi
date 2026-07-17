@@ -1,0 +1,163 @@
+<html>
+<head>
+    <title>Yay!</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Bekas Teks Utama - Rapat ke kiri */
+        .kontena-teks {
+            text-align: left;
+            width: 550px; 
+            max-width: 85%;
+            z-index: 10;
+        }
+
+        /* GAYA FONT SEBIJI MACAM DALAM GAMBAR (Condensed) */
+        .teks-reels {
+            font-family: "Arial Narrow", "Helvetica Neue", sans-serif-condensed, sans-serif;
+            font-size: 65px; 
+            font-weight: bold;
+            color: #000000;
+            line-height: 0.95; /* Jarak rapat antara baris */
+            letter-spacing: -1px; /* Jarak rapat antara huruf */
+            margin-bottom: 5px;
+            opacity: 0; 
+            transform: translateY(-10px); 
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Bila kelas ini ditambah guna JS, teks akan muncul */
+        .muncul {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Warna merah untuk teks plot twist */
+        .teks-merah {
+            color: #e74c3c;
+        }
+
+        /* Tetapan Gambar dan Efek Fade In / Out */
+        .gambar-animasi {
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            opacity: 0; 
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Posisi Spesifik Gambar */
+        #imgHehe { top: 40px; left: 40px; }
+        #imgSigma { top: 40px; right: 40px; }
+        #imgGw { bottom: 40px; left: 40px; }
+
+        /* Bahagian Kanan Bawah */
+        .zon-next {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .teks-malu {
+            font-size: 14px;
+            font-weight: bold;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .btn-next {
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Gambar-gambar Drama -->
+    <img id="imgHehe" class="gambar-animasi" src="hehe.jpg" width="180">
+    <img id="imgSigma" class="gambar-animasi" src="sigma.jpg" width="180">
+    <img id="imgGw" class="gambar-animasi" src="gw.jpg" width="180">
+
+    <!-- Teks JK JK guna Font Kurus Tinggi Rapat -->
+    <div class="kontena-teks">
+        <div id="t1" class="teks-reels">JK</div>
+        <div id="t2" class="teks-reels">JK...</div>
+        <br>
+        <div id="t3" class="teks-reels teks-merah">TAPI</div>
+        <div id="t4" class="teks-reels teks-merah">SEBENARNYA</div>
+        <div id="t5" class="teks-reels teks-merah">GW KGN BGT</div>
+        <div id="t6" class="teks-reels teks-merah">BJIR.</div>
+    </div>
+
+    <!-- Bahagian Next Button + Pop-up Custom Semak -->
+    <div id="zonNext" class="zon-next">
+        <div class="teks-malu">KLIK CEPET GW MALU :&gt;</div>
+        <button class="btn-next" onclick="alert('Jangan maroh auu, ni nk wish je HeHe'); window.location.href='page3.html';">NEXT</button>
+    </div>
+
+    <script>
+        var hehe = document.getElementById("imgHehe");
+        var sigma = document.getElementById("imgSigma");
+        var gw = document.getElementById("imgGw");
+        var zonNext = document.getElementById("zonNext");
+
+        function pamerTeks(id, masa) {
+            setTimeout(function() {
+                document.getElementById(id).classList.add("muncul");
+            }, masa);
+        }
+
+        // --- GARIS MASA ANIMASI ---
+        
+        // 1. Teks "JK JK..." jatuh sebaris demi sebaris
+        pamerTeks("t1", 500);   
+        pamerTeks("t2", 1000);  
+
+        // 2. Gambar hehe.jpg masuk
+        setTimeout(function() {
+            hehe.style.opacity = "1";
+        }, 1800);
+
+        // 3. Teks plot twist warna merah mula jatuh (Mula saat ke-4)
+        pamerTeks("t3", 4000);  // "TAPI"
+        pamerTeks("t4", 4500);  // "SEBENARNYA"
+        pamerTeks("t5", 5200);  // "GW KGN BGT"
+        pamerTeks("t6", 5800);  // "BJIR."
+
+        // 4. Pengakhiran: Hehe keluar, Gw & Sigma masuk, Button muncul serentak!
+        setTimeout(function() {
+            hehe.style.opacity = "0"; 
+            gw.style.opacity = "1";   
+            sigma.style.opacity = "1"; 
+            zonNext.style.opacity = "1"; 
+        }, 7200);
+    </script>
+
+</body>
+</html>

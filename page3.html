@@ -1,0 +1,159 @@
+<html>
+<head>
+    <title>Good Luck!</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Bekas Teks Utama - Rapat ke kiri */
+        .kontena-teks {
+            text-align: left;
+            width: 600px; 
+            max-width: 85%;
+            z-index: 10;
+        }
+
+        /* Gaya Font Kurus Tinggi Rapat */
+        .teks-reels {
+            font-family: "Arial Narrow", "Helvetica Neue", sans-serif-condensed, sans-serif;
+            font-size: 60px; 
+            font-weight: bold;
+            color: #000000;
+            line-height: 0.95; 
+            letter-spacing: -1px; 
+            margin-bottom: 8px;
+            opacity: 0; 
+            transform: translateY(-10px); 
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Warna biru untuk teks saen */
+        .teks-semangat {
+            color: #2980b9;
+        }
+
+        .muncul {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tetapan Stiker Efek Fade In */
+        .stiker-animasi {
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            opacity: 0; 
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        /* Posisi Stiker */
+        #stikerGood {
+            top: 50px;
+            right: 50px;
+        }
+
+        #stikerAmin {
+            bottom: 50px;
+            left: 50px;
+        }
+
+        /* Bahagian Kanan Bawah - Butang Next */
+        .zon-next {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 20;
+        }
+
+        .btn-next {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stiker-stiker Semangat -->
+    <img id="stikerGood" class="stiker-animasi" src="good.jpg" width="180">
+    <img id="stikerAmin" class="stiker-animasi" src="amin.jpg" width="180">
+
+    <!-- Teks Aliran Kad Ucapan -->
+    <div class="kontena-teks">
+        <div id="t1" class="teks-reels">GOOD LUCK</div>
+        <div id="t2" class="teks-reels">DO ESK UPTM</div>
+        <br>
+        <div id="t3" class="teks-reels teks-semangat">CARI SAEN</div>
+        <div id="t4" class="teks-reels teks-semangat">YG BAIK-BAIK AUU</div>
+        <br>
+        <div id="t5" class="teks-reels">SEMOGA BERJALAN</div>
+        <div id="t6" class="teks-reels">DGN LACARRR</div>
+    </div>
+
+    <!-- Butang Next yang sudah bersih (Terus lompat ke page4) -->
+    <div id="zonNext" class="zon-next">
+        <button class="btn-next" onclick="window.location.href='page4.html'">NEXT</button>
+    </div>
+
+    <script>
+        var good = document.getElementById("stikerGood");
+        var amin = document.getElementById("stikerAmin");
+        var zonNext = document.getElementById("zonNext");
+
+        function pamerTeks(id, masa) {
+            setTimeout(function() {
+                document.getElementById(id).classList.add("muncul");
+            }, masa);
+        }
+
+        // --- TIMING ALIRAN TEXT & STIKER ---
+
+        // 1. "GOOD LUCK DO ESK UPTM" keluar sebaris demi sebaris
+        pamerTeks("t1", 500);
+        pamerTeks("t2", 1000);
+
+        // 2. Stiker good.jpg fade in
+        setTimeout(function() {
+            good.style.opacity = "1";
+        }, 1600);
+
+        // 3. "CARI SAEN YG BAIK-BAIK AUU" mula keluar
+        pamerTeks("t3", 3000);
+        pamerTeks("t4", 3600);
+
+        // 4. "SEMOGA BERJALAN DGN LACARRR" mula keluar
+        pamerTeks("t5", 5200);
+        pamerTeks("t6", 5800);
+
+        // 5. Stiker amin.jpg fade in
+        setTimeout(function() {
+            amin.style.opacity = "1";
+        }, 6400);
+
+        // 6. Akhir sekali, butang NEXT muncul terus ke page4
+        setTimeout(function() {
+            zonNext.style.opacity = "1";
+        }, 7500);
+    </script>
+
+</body>
+</html>
